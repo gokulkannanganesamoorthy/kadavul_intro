@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WELCOME KADAVUL BACK</title>
+    <title>WELCOME BACK KADAVUL</title>
 
     <style>
         * {
@@ -51,7 +51,7 @@
                 0 0 15px #0a29ff,
                 0 0 25px #0a29ff;
 
-            
+
         }
 
         .top {
@@ -77,12 +77,12 @@
             gap: 10px;
         }
 
-                .center span {
+        .center span {
             font-size: 130px;
             font-weight: 900;
             font-family: "Impact", "Arial Black", sans-serif;
             color: #fff200;
-            text-shadow: 
+            text-shadow:
                 -2px -2px 0 #ff0000,
                 2px -2px 0 #ff0000,
                 -2px 2px 0 #ff0000,
@@ -131,17 +131,21 @@
                 transform: scale(40);
                 filter: blur(10px);
             }
+
             15% {
                 opacity: 1;
                 transform: scale(1);
                 filter: blur(0px);
             }
+
             20% {
                 transform: scale(1.05);
             }
+
             25% {
                 transform: scale(1);
             }
+
             100% {
                 opacity: 1;
                 transform: scale(1);
@@ -170,11 +174,11 @@
                 opacity: 0;
             }
         }
-    
+
         body.playing .dot {
             animation: light .25s forwards;
         }
-</style>
+    </style>
 </head>
 
 <body>
@@ -199,11 +203,11 @@
 
     </div>
 
-    
+
     <audio id="bgm" src="./bgm.wav" preload="auto"></audio>
     <script>
         const audio = document.getElementById('bgm');
-        
+
         // Wait for audio to actually start before triggering animations!
         audio.onplay = () => {
             document.body.classList.add('playing');
@@ -220,9 +224,9 @@
                     overlay.style.zIndex = '9999';
                     overlay.style.cursor = 'pointer';
                     overlay.innerHTML = '<div style="position:absolute; top:20px; width:100%; text-align:center; color:white; font-family:sans-serif; opacity:0.5;">Click anywhere to start</div>';
-                    
+
                     document.body.appendChild(overlay);
-                    
+
                     overlay.addEventListener('click', () => {
                         audio.play();
                         overlay.remove();
